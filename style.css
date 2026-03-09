@@ -1,0 +1,475 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+
+body {
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+  user-select: none;
+}
+
+input, textarea {
+  user-select: text;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;              /* ⭐ เปลี่ยนจาก height */
+  background-image: url("img/cover.jpg");
+  background-size: cover;
+  background-position: center;
+
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 120px 8% 100px;        /* ⭐ เพิ่มพื้นที่หายใจ */
+  text-align: center;
+  color: #fff;
+}
+
+
+
+/* overlay มืด */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* content */
+.hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 900px;
+  padding: 20px;
+  animation: fadeUp 2s ease;
+}
+
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+/* ปุ่ม */
+.hero-btn {
+  margin-top: 18px;
+  padding: 12px 26px;
+  font-size: 16px;
+  font-weight: 600;
+
+  color: #fff;
+  background: linear-gradient(135deg, #ff3c00, #ff7a18);
+  border: none;
+  border-radius: 999px;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(255, 60, 0, 0.4);
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(255, 60, 0, 0.6);
+}
+
+.read-more-btn {
+  margin-top: 18px;
+  padding: 10px 24px;
+
+  background: transparent;
+  border: 2px solid #ff3c00;
+  border-radius: 999px;
+
+  color: #ff3c00;
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.read-more-btn:hover {
+  background: #ff3c00;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(255,60,0,0.4);
+  transform: translateY(-2px);
+}
+
+.read-more-btn {
+  margin-top: 16px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.read-more-btn:hover {
+  background: #e50914;
+  border-color: #e50914;
+}
+
+
+/* ===== MOVIE ===== */
+.movie {
+  min-height: 100vh;
+  padding: 80px 8%;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.85) 0%,
+    rgba(0,0,0,0.6) 45%,
+    rgba(0,0,0,0.2) 100%
+  );
+}
+
+.movie {
+  width: 100%;
+  overflow: hidden;
+}
+
+.movie {
+  position: relative;
+  min-height: 100vh;   /* ⭐ ทุกเรื่องสูงเท่าจอ */
+  overflow: hidden;
+  height: auto;
+}
+
+
+.movie-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;   /* ⭐ content ไม่ลอย */
+  padding: 80px 8%;
+}
+
+
+.movie.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.movie-info {
+  max-width: 520px;
+}
+
+.movie-info h1,
+.movie-info h2 {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.movie-info p,
+.movie-info li {
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.movie .meta {
+  font-size: 18px;
+  opacity: 0.85;
+  margin-bottom: 24px;
+}
+
+
+.movie .rating {
+  margin-bottom: 18px;
+}
+
+.movie .gallery-grid img {
+  border-radius: 10px;
+}
+
+.rating {
+  margin: 18px 0 14px;
+}
+
+.rating {
+  font-size: 20px;
+}
+
+.thumbs img {
+  width: 90px;      /* เดิมเล็กไป */
+  height: auto;
+}
+
+.gallery-grid {
+  display: flex;
+  gap: 12px;
+}
+
+/* background */
+.movie-bg {
+  position: absolute;
+  inset: -5%;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* overlay */
+.movie .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* content */
+.movie {
+  position: relative;
+  min-height: 100vh;  /* เต็มจอ */
+}
+
+.movie .content {
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  width: 45vw;      /* ปรับได้ */
+  min-height: 100%;     /* 🔥 เต็มบน–ล่าง */
+
+  padding: 80px 60px;
+  padding-left: 80px;
+
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.95),
+    rgba(0,0,0,0.85),
+    rgba(0,0,0,0.35),
+    rgba(0,0,0,0.05)
+  );
+
+  border-radius: 0 30px 30px 0;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+padding-top: 40px;   /* คุมตำแหน่งแทน */
+padding-bottom: 120px;
+}
+
+.movie .content {
+  font-size: 18px;        /* ฐานทั้งหมด */
+  line-height: 1.7;
+}
+
+.movie .content {
+  overflow: visible;
+}
+
+.movie .content {
+  min-height: 100%;
+  height: auto;        /* ⭐ สำคัญ */
+  justify-content: flex-start; /* ไม่บีบกลาง */
+}
+
+.movie .content {
+  overflow-y: auto;
+}
+
+
+.movie .content h1 {
+  font-size: 48px;        /* เดิมน่าจะ ~32 */
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+}
+
+.movie .content h3 {
+  font-size: 20px;
+  margin: 28px 0 12px;
+}
+
+.movie .content p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.movie .content ul li {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.content p,
+.content li {
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.content ul {
+  margin: 12px 0 16px;
+  padding-left: 18px;
+}
+
+.content h1 {
+  font-size: 52px;
+  margin-bottom: 20px;
+}
+
+.content p {
+  font-size: 19px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.more {
+  margin-top: 16px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.35s ease;
+}
+
+.more.show {
+  max-height: 500px;
+  opacity: 1;
+}
+
+
+
+/* ===== GALLERY ===== */
+.gallery {
+  margin-top: 25px;
+}
+
+.gallery-grid {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.gallery-grid img {
+  width: 90px;          /* ✅ ขนาด thumbnail */
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.gallery-grid img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+
+
+/* ===== LIGHTBOX ===== */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#lightbox.show {
+  display: flex;
+}
+
+#lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Chrome / Edge */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+.movie .btn {
+  font-size: 18px;
+  padding: 14px 28px;
+  border-radius: 999px;
+}
+
+.scroll-anim {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 2s ease-out, transform 2s ease-out;
+}
+
+.scroll-anim.show {
+  opacity: 1;
+  transform: translateY(0);
+}
